@@ -105,7 +105,7 @@ IncomingPhoneNumber resource you would do something like the following:
 @number = @incoming_numbers.get('PNe2d8e63b37f46f2adb16f228afdb9058')
 @number.update(
   :voice_url => 'http://yourapp.com/new_call_handler',
-  :sms_url => 'http://yourapp.com/new_sms_handler
+  :sms_url => 'http://yourapp.com/new_sms_handler'
 )
 ```
 
