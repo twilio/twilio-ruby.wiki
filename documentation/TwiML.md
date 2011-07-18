@@ -19,7 +19,7 @@ end
 #     <Dial callerId="+14159992222">
 #       <Conference>1234</Conference>
 #     </Dial>
-#  </Response>
+#   </Response>
 puts response.text
 ```
 
