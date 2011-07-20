@@ -54,7 +54,7 @@ the same parameters and filters as the Twilio REST API for each list resource
 object. You pass these arguments as a hash to the #list method like this:
 
 ``` ruby
-# return a list of calls made to 415.935.5555
+# return a list of calls made from 415.935.5555
 @calls.list(:from => '+14159355555')
 ```
 
