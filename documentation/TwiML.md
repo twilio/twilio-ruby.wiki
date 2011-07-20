@@ -12,15 +12,20 @@ response = Twilio::TwiML::Response.new do |r|
   end
 end
 
-# The following will print:
-#   <?xml version="1.0" encoding="UTF-8"?>
-#   <Response>
-#     <Say voice="woman">hello there</Say>
-#     <Dial callerId="+14159992222">
-#       <Conference>1234</Conference>
-#     </Dial>
-#   </Response>
+# print the result
 puts response.text
+```
+
+This will print the following (except for the whitespace):
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="woman">hello there</Say>
+  <Dial callerId="+14159992222">
+    <Conference>1234</Conference>
+  </Dial>
+</Response>
 ```
 
 [1]:http://builder.rubyforge.org/
