@@ -1,6 +1,4 @@
-[Home](Home) | [Documentation](Documentation) | Util
-
-----
+# [Home](Home) | [Documentation](Documentation) | Util
 
 The Util module provides useful utilities for interacting with Twilio. Use the
 Capability class to generate
