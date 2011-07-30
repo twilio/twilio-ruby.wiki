@@ -1,7 +1,5 @@
 [Home](Home) | [Documentation](Documentation) | TwiML
 
-# Documentation: TwiML
-
 TwiML support is based on the [builder][1] library. This document is not
 intended to be a guide to all TwiML Verbs and Nouns and their attributes.
 Consult the official [TwiML documentation](http://www.twilio.com/docs/api/twiml)
