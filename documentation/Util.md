@@ -1,8 +1,9 @@
 [Home](Home) | [Documentation](Documentation) | Util
+
 ----
 
 The Util module provides useful utilities for interacting with Twilio. Use the
-Capability] class to generate
+Capability class to generate
 [Twilio Client Capability Tokens][1]. You can
 use the RequestValidator class to validate that a request for TwiML is actually
 coming from Twilio.
