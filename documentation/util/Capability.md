@@ -5,8 +5,6 @@
 [Twilio Client Capability Tokens][1] are required for setting up a device to
 send and receive calls via [Twilio Client](http://www.twilio.com/api/client).
 
-With twilio-ruby it's easy:
-
 ### Allow Incoming Calls
 
 ``` ruby
