@@ -7,7 +7,7 @@ send and receive calls via [Twilio Client](http://www.twilio.com/api/client).
 
 With twilio-ruby it's easy:
 
-## Allow Incoming Calls
+### Allow Incoming Calls
 
 ``` ruby
 # Set up with your account's Sid and AuthToken.
@@ -20,7 +20,7 @@ capability.allow_client_incoming 'andrew'
 @token = capability.generate
 ```
 
-## Allow Outgoing Calls
+### Allow Outgoing Calls
 
 ``` ruby
 # Set up with your account's Sid and AuthToken.
@@ -33,7 +33,7 @@ capability.allow_client_outgoing 'AP89a0180a1a4ddf1da954efca349b7a20'
 @token = capability.generate
 ```
 
-## Allow Outgoing Calls With Parameters
+### Allow Outgoing Calls With Parameters
 
 You can send parameters to your Application's `VoiceUrl` by passing a hash to
 `#allow_client_outgoing`. Here we pass along a hypothetical user id.
