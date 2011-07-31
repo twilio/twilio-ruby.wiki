@@ -11,7 +11,7 @@ hash to your server as a header in its request. You can then build the same
 string and create the same hash as Twilio did, and compare yours to the one
 Twilio sent to determine the authenticity of the request.
 
-The RequestVlidator class simplifies this process to a single method call:
+The RequestValidator class simplifies this process:
 
 ``` ruby
 # First, instantiate a RequestValidator object with your account's AuthToken.
