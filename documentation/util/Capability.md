@@ -54,6 +54,10 @@ capability.allow_client_outgoing 'AP89a0180a1a4ddf1da954efca349b7a20', params
 @token = capability.generate
 ```
 
+The `user_id` parameter and its value will be sent to your Application's
+`VoiceUrl` along with the other parameters that Twilio usually sends, like
+`From`, `To` and `CallSid`.
+
 ### Allow Multiple Capabilities
 
 You can generate a Capability Token that supports multiple capabilities, so that
