@@ -1,15 +1,7 @@
 # Upgrading Your twiliolib Code
 
 There are a lot of good reasons to use the new twilio-ruby api, as demonstrated
-in the [README](../#readme) and other documentation. But if you are interested
-in upgrading to the twilio-ruby library while making minimal changes to your
-code, read on.
-
-There's really just one change you need to make if you have been using the
-twiliolib ruby gem and want to upgrade. The twilio-ruby library's
-[Client](../blob/master/lib/twilio-ruby/rest/client.rb) object
-supports the old #request(uri, method, params) method, so you just have to
-replace the Twilio::RestAccount class name with Twilio::REST::Client. 
+in the [README](../#readme) and other documentation.
 
 Using the old twiliolib code, you probably wrote something like the following:
 
@@ -21,10 +13,25 @@ ACCOUNT_SID = 'ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'
 ACCOUNT_TOKEN = 'YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY'
 
 account = Twilio::RestAccount.new(ACCOUNT_SID, ACCOUNT_TOKEN)
+
+# Set up the data payload for the SMS
+d = {
+    'From' => CALLER_ID,
+    'To' => '415-555-1212',
+    'Body' => 'Hello there!',
+}
+
+# Send the HTTP request and get back the response
+resp = account.request("/#{API_VERSION}/Accounts/#{ACCOUNT_SID}/SMS/Messages", 'POST', d)
+
+if resp.kind_of? Net::HTTPSuccess
+  # Handle success case...
+else
+  # Handle error case...
+end
 ```
 
-With the new twilio-ruby library, everything works if you just replace the clas
-name:
+With the new twilio-ruby library, you would want to write something like:
 
 ``` ruby
 require 'twilio-ruby'
@@ -33,25 +40,19 @@ require 'twilio-ruby'
 ACCOUNT_SID = 'ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'
 ACCOUNT_TOKEN = 'YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY'
 
-account = Twilio::REST::Client.new(ACCOUNT_SID, ACCOUNT_TOKEN)
-```
+# Create a Twilio REST client object using your Twilio account ID and token
+client = Twilio::REST::Client.new(ACCOUNT_SID, ACCOUNT_TOKEN)
 
-You shouldn't need to change any other parts of your code. For instance, this
-will still work (adapted from the twiliolib REST examples):
+# Send the request and get a response
+begin
+  client.account.sms.messages.create({
+    :from => CALLER_ID,
+    :to => '415-555-1212',
+    :body => 'Hello there!',
+  })
+rescue Exception => e
+  # Handle error case...
+end
 
-``` ruby
-# ===========================================================================
-# 1. Initiate a new outbound call to 415-555-1212
-#    uses a HTTP POST
-CALLER_ID = 4159354455
-API_VERSION = '2010-04-01'
-d = {
-    'From' => CALLER_ID,
-    'To' => '415-555-1212',
-    'Url' => 'http://demo.twilio.com/welcome',
-}
-resp = account.request("/#{API_VERSION}/Accounts/#{ACCOUNT_SID}/Calls",
-    'POST', d)
-resp.error! unless resp.kind_of? Net::HTTPSuccess
-puts "code: %s\nbody: %s" % [resp.code, resp.body]
+# Handle success case...
 ```
