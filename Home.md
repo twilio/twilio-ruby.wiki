@@ -8,3 +8,6 @@ If you are interested in figuring out how to upgrade your old twiliolib code to
 use this library look here:
 
 [twiliolib Upgrade Guide](wiki/UpgradeGuide)
+
+## Troubleshoot
+If you are having an issue, check out the [troubleshooting guide](https://github.com/twilio/twilio-ruby/wiki/Troubleshoot)
