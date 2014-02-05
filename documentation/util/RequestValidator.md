@@ -21,7 +21,7 @@ validator = Twilio::Util::RequestValidator.new(@auth_token)
 # sinatra, and something similar should work in any rack-based environment.
 
 # Build the URI for this request, including query string params if any.
-uri = "https://yourdomain.com#{env['REQUEST_URI']}"
+uri = env['REQUEST_URI']
 
 # Collect all parameters passed from Twilio.
 params = env['rack.request.form_hash']
