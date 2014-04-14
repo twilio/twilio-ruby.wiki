@@ -76,4 +76,12 @@ capability.allow_client_outgoing 'AP89a0180a1a4ddf1da954efca349b7a20', params
 @token = capability.generate
 ```
 
+###Change the TTL of the Token
+By default all tokens generated with the Twilio helper libraries expire after one hour (3600s). But you should configure this expiration to be as short as possible for your application.
+
+``` ruby
+# Generate the token string with 5s of expiration
+@token = capability.generate(5)
+```
+
 [1]:http://www.twilio.com/docs/client/capability-tokens
