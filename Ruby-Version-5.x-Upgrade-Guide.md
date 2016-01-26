@@ -54,4 +54,9 @@ end
 ```
 
 ## Configurable HTTP Client
-You can now plug your own HTTP client into the Twilio::REST client! Just make a wrapper that conforms to 
+You can now plug your own HTTP client into the Twilio::REST client! Just make a wrapper that conforms to the [HTTPClient Interface](http://temp.com). Then, pass an initialized object into the Twilio::REST::Client:
+
+```ruby
+custom_client = MyCustomClient.new
+@client = Twilio::REST::Client.new('ACxxx', 'AUTHTOKEN', http_client: custom_client)
+```
