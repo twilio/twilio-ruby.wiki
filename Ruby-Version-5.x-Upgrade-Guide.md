@@ -26,12 +26,12 @@ You'll also notice you have to call `fetch` at the end to get the actual instanc
 There are now 2 ways to get a list of resources: `list` and `stream`.
 - `list` does exactly what it used to: it returns an `Array` that contains the Instances of resources.
 ```ruby
-> @client.api.messages.list
+> @client.api.account.messages.list
 #=> [#<MessageInstance ..>, #<MessageInstance ..>, ...]
 ```
 - `stream` returns an `Enumerable` that can be passed to a block, it efficiently pages the list of resources for you and will pass `limit` amount of instances to the block (or every resource in the entire list, if no `limit` is set).
 ```ruby
-> @client.api.messages.stream(limit: 5) {|m| puts m.sid}
+> @client.api.account.messages.stream(limit: 5) {|m| puts m.sid}
 MS111xxx
 MS222xxx
 MS333xxx
@@ -43,7 +43,7 @@ MS555xxx
 The library now automatically handles paging for you! In both `list` and `stream`, you can specify the amount of instances you want to grab (`limit`), the maximum size you want each page fetch to be (`page_size`), and the maximum amount of pages to fetch (`page_limit`). The library will then handle the rest for you (as efficiently as possible)!
 
 ```ruby
-@client.api.incoming_phone_numbers.stream(limit: 3000, page_size: 100) do |number|
+@client.api.account.incoming_phone_numbers.stream(limit: 3000, page_size: 100) do |number|
   puts number.phone_number
 end
 ```
@@ -51,6 +51,21 @@ end
 ```ruby
 > @client.conversations.completed.list(page_size: 100, page_limit: 10).size
 #=> 1000
+```
+
+## Proper Types
+`twilio-ruby` resources now serialize/deserialize appropriate types. For example, in 4.x, a date would be represented as a `String`, leaving it up to you to serialize/deserialize strings into usable types. In 5.x, we deal with `Time` and `Date` objects:
+
+```ruby
+# Old
+feedback = @client.account.calls.feedback_summary.create(start_date: '2016-01-01', end_date: '2016-01-05')
+feedback.start_date  #=> "2016-01-01"
+```
+
+```ruby
+# New
+feedback = @client.api.account.calls.feedback_summary.create(start_date: Date.new(2016, 1, 1), end_date: Date.new(2016, 1, 5))
+feedback.start_date  #=> #<Date 2016-01-01 ..>
 ```
 
 ## Configurable HTTP Client
