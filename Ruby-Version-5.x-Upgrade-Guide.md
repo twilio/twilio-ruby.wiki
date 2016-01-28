@@ -1,5 +1,7 @@
 This is an upgrade guide for moving from 4.x to 5.x versions of the `twilio-ruby` helper library.
 
+**Note: twilio-ruby 5.x only supports Ruby 2.0+ due to both 1.8.x/1.9.x reaching End of Life**
+
 ## Accessing Resources
 ```ruby
 # Old
@@ -69,9 +71,15 @@ feedback.start_date  #=> #<Date 2016-01-01 ..>
 ```
 
 ## Configurable HTTP Client
-You can now plug your own HTTP client into the Twilio::REST client! Just make a wrapper that conforms to the [HTTPClient Interface](http://temp.com). Then, pass an initialized object into the Twilio::REST::Client:
+You can now plug your own HTTP client into the Twilio::REST client! Just make a wrapper that conforms to the Twilio::HTTP::HttpClient Interface. Then, pass an initialized object into the Twilio::REST::Client:
 
 ```ruby
 custom_client = MyCustomClient.new
 @client = Twilio::REST::Client.new('ACxxx', 'AUTHTOKEN', http_client: custom_client)
+```
+
+Faraday is used by default, so you can also plug in any [Faraday adapter](https://github.com/lostisland/faraday):
+
+```ruby
+@client.http_client.adapter = :typhoeus
 ```
