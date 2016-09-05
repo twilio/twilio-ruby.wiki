@@ -6,7 +6,9 @@ This is an upgrade guide for moving from 4.x to 5.x versions of the `twilio-ruby
 ```ruby
 # Old
 call = @client.account.calls.get('CA123xxx')
+```
 
+```ruby
 # New
 call = @client.api.v2010.account.calls('CA123xxx').fetch
 ## OR
@@ -82,4 +84,27 @@ Faraday is used by default, so you can also plug in any [Faraday adapter](https:
 
 ```ruby
 @client.http_client.adapter = :typhoeus
+```
+
+## Error handling
+
+There are new classes to rescue errors from. The new library now uses the `Twilio::REST::RestException` class.
+
+```ruby
+# Old
+begin
+  call = @client.account.calls.get('CA123xxx')
+rescue Twilio::REST::RequestError => e
+  logger.log(e.message)
+end
+```
+
+```ruby
+# New
+begin
+  call = @client.account.calls('CA123xxx').fetch
+rescue Twilio::REST::RestException => e
+  logger.log(e.message)
+end
+
 ```
