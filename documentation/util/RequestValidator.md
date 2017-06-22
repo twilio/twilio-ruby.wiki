@@ -35,4 +35,4 @@ signature = env['HTTP_X_TWILIO_SIGNATURE']
 validator.validate uri, params, signature #=> true if the request is from Twilio
 ```
 
-[1]:http://www.local.twilio.com/docs/security#validating-requests
+[1]:https://www.twilio.com/docs/api/security
