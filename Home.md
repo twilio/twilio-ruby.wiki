@@ -6,7 +6,7 @@ Interested in updating `twilio-ruby` to 5.X? Look here:
 
 [Update Guide][update]
 
-Looking to upgrade your old `twiliolib` code to use this library look here: 
+Looking to upgrade your old `twiliolib` code? Look here: 
 
 [twiliolib Upgrade Guide][upgrade]
 
