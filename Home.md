@@ -1,13 +1,14 @@
 # Welcome to the twilio-ruby Wiki
 
-For twilio-ruby API documentation look here:
+For `twilio-ruby` API documentation look here: [Full API Documentation][api-documentation]
 
-[twilio-ruby Full API Documentation](wiki/Documentation)
+Interested in updating `twilio-ruby` to 5.X? Look here: [Update Guide][update]
 
-If you are interested in figuring out how to upgrade your old `twiliolib` code to
-use this library look here:
-
-[twiliolib Upgrade Guide](wiki/UpgradeGuide)
+Looking to upgrade your old `twiliolib` code to use this library look here: [twiliolib Upgrade Guide][upgrade]
 
 ## Troubleshoot
 If you are having an issue, check out the [troubleshooting guide](https://github.com/twilio/twilio-ruby/wiki/Troubleshoot)
+
+[api-documentation]: https://twilio.github.io/twilio-ruby/index.html
+[update]: wiki/Ruby Version 5.x Upgrade Guide
+[upgrade]: wiki/UpgradeGuid
