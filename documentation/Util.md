@@ -1,18 +1,15 @@
-# [Home](Home) | [Documentation](Documentation) | Util
+# [Home](Home) | [Documentation](Documentation)
 
-The Util module provides useful utilities for interacting with Twilio. Use the
-Capability class to generate
-[Twilio Client Capability Tokens][1]. You can
-use the RequestValidator class to validate that a request for TwiML is actually
-coming from Twilio.
+The Util module provides the ability to set default account information so you don't need to pass them to initializers each time.
 
-## [Capability](Capability)
+```ruby
+@account_sid = 'ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+@auth_token = 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
 
-  Generate Capability Tokens for setting up Twilio Client apps in a browser or
-  mobile environment.
+Twilio.configure do |config|
+  config.account_sid = @account_sid
+  config.auth_token = @auth_token
+end
 
-## [RequestValidator](RequestValidator)
-
-  Verify that a request for TwiML is actually coming from Twilio.
-
-[1]:http://www.twilio.com/docs/client/capability-tokens
+@client = Twilio::REST::Client.new
+```
