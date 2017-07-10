@@ -13,7 +13,7 @@ You instantiate a client object like this:
 
 There are a few other options with which you can instantiate your Twilio REST
 Client, including an HTTP proxy domain and port. See the
-[Client class](../blob/master/lib/twilio-ruby/rest/client.rb) for the
+[Client class](../blob/next-gen/lib/twilio-ruby/rest/client.rb) for the
 full definition.
 
 Every list resource and instance resource in the Twilio REST API is mapped to an
@@ -28,17 +28,8 @@ the actual Twilio REST API. For example, the following urls:
 are mapped to the following twilio-ruby objects:
 
 ``` ruby
-@calls = @client.accounts.get('your_account_sid').calls
-@participants = @client.accounts.get('your_account_sid').conferences.get('a_conference_sid').participants
-```
-
-As you can probably see already, grabbing a handle to your account is a pretty
-common need. So there's a shortcut:
-
-``` ruby
-# the following are both handles to your account
-@client.accounts.get('your_account_sid') # the long way
-@client.account # the shortcut
+@calls = @client.api.v2010.calls
+@participants = @client.api.v2010.conferences('a_conference_sid').participants
 ```
 
 There are only really two types of objects within twilio-ruby: list
@@ -47,42 +38,23 @@ resource objects and instance resource objects.
 ## List Resource Objects
 
 List resource objects represent list resources in the Twilio REST API, such as
-Calls and IncomingPhoneNumbers. They support three methods: #list, #get and #create.
+Calls and IncomingPhoneNumbers. They support methods such as #list and #stream
 
 The #list method lets you fetch a list of instance resource objects. It supports
 the same parameters and filters as the Twilio REST API for each list resource
-object. You pass these arguments as a hash to the #list method like this:
+object.
 
 ``` ruby
 # return a list of calls made from 415.935.5555
-@calls.list(:from => '+14159355555')
+@calls.list(from: '+14159355555')
 ```
 
-The #get method returns a single instance resource object based on its sid or
-other unique id:
-
-``` ruby
-@call = @calls.get('CAe1644a7eed5088b159577c5802d8be38')
-```
-
-The #create method creates a new instance resource object within Twilio. Just
-like #list, #create takes a hash of parameters to send to Twilio when creating
-the resource. Refer to the Twilio REST documentation for each resource type to
-determine which options to pass. Here is an example using calls:
-
-``` ruby
-params = {
-  :from => 'a_twilio_number',
-  :to => 'a_different_number',
-  :url => 'http://yourapp.com/handle_call'
-}
-@new_call = @calls.create(params)
-```
+#stream is similar to #list but lazily loads records until the limit is reached.
 
 ## Instance Resource Objects
 
 Instance resource objects represent instance resources in the Twilio REST API.
-They support the methods #update and #delete, although not every instance
+They support the methods such as #update and #delete, although not every instance
 resource is updatable or deletable. Refer to the Twilio REST API documentation
 for the resource type you are interested in to see whether it is possible to
 update or delete it.
@@ -92,8 +64,8 @@ returns. So for example, to print the VoiceUrl for a particular
 IncomingPhoneNumber object:
 
 ``` ruby
-@incoming_numbers = @client.account.incoming_phone_numbers
-@number = @incoming_numbers.get('PNe2d8e63b37f46f2adb16f228afdb9058')
+@incoming_numbers = @client.api.incoming_phone_numbers
+@number = @incoming_numbers('PNe2d8e63b37f46f2adb16f228afdb9058')
 print @number.voice_url
 ```
 
@@ -102,7 +74,7 @@ For instance, to update the VoiceUrl and SmsUrl properties on an
 IncomingPhoneNumber resource you would do something like the following:
 
 ``` ruby
-@number = @incoming_numbers.get('PNe2d8e63b37f46f2adb16f228afdb9058')
+@number = @incoming_numbers('PNe2d8e63b37f46f2adb16f228afdb9058')
 @number.update(
   :voice_url => 'http://yourapp.com/new_call_handler',
   :sms_url => 'http://yourapp.com/new_sms_handler'
