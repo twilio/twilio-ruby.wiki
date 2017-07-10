@@ -1,4 +1,4 @@
-[Twilio Client Capability Tokens][tokens] are required for setting up a device to
+[Twilio Client Capability Tokens][capability-tokens] are required for setting up a device to
 send and receive calls via [Twilio Client][client].
 
 ### Setup Work
