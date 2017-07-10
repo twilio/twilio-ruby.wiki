@@ -1,37 +1,34 @@
-[Home](Home) | [Documentation](Documentation) | TwiML
-
-----
-
-TwiML support is based on the [builder][1] library. This document is not
+TwiML support is based on the [Builder][builder] library. This document is not
 intended to be a guide to all TwiML Verbs and Nouns and their attributes.
-Consult the official [TwiML documentation](http://www.twilio.com/docs/api/twiml)
-for the complete reference.
+Consult the official [TwiML documentation][twiml] for the complete reference.
 
 You can construct a TwiML response like this:
 
-``` ruby
-# build up a response
-response = Twilio::TwiML::Response.new do |r|
-  r.Say 'hello there', :voice => 'woman'
-  r.Dial :callerId => '+14159992222' do |d|
-    d.Client 'jenny'
+```ruby
+require 'twilio-ruby'
+
+response = Twilio::TwiML::VoiceResponse.new do |r|
+  r.say('hello there', voice: 'alice')
+  r.dial(caller_id: '+14159992222') do |d|
+    d.client 'jenny'
   end
 end
 
 # print the result
-puts response.text
+puts response.to_s
 ```
 
 This will print the following (except for the whitespace):
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="woman">hello there</Say>
+  <Say voice="alice">hello there</Say>
   <Dial callerId="+14159992222">
     <Client>jenny</Client>
   </Dial>
 </Response>
 ```
 
-[1]:http://builder.rubyforge.org/
+[builder]: http://builder.rubyforge.org/
+[twiml]: http://www.twilio.com/docs/api/twiml
