@@ -1,3 +1,5 @@
+## Client Capability Tokens 
+
 [Twilio Client Capability Tokens][capability-tokens] are required for setting up a device to
 send and receive calls via [Twilio Client][client].
 
@@ -86,3 +88,5 @@ token = Twilio::JWT::ClientCapability.new(@account_sid, @auth_token, ttl: 5)
 
 [capability-tokens]: http://www.twilio.com/docs/client/capability-tokens
 [client]: http://www.twilio.com/api/client
+
+
