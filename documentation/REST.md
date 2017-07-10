@@ -86,5 +86,5 @@ carefully since most deletes are unrecoverable. Here's an example of using #dele
 
 ``` ruby
 @caller_ids = @client.account.outgoing_caller_ids
-@caller_ids.get('PN6f2adb16f228afdb9058e2d8e63b37f4').delete
+@caller_ids('PN6f2adb16f228afdb9058e2d8e63b37f4').delete
 ```
