@@ -12,7 +12,7 @@ The twilio-ruby library is divided into multiple parts:
 
   Validate that requests to your Twilio webhooks are actually coming from Twilio. 
 
-## [JWT][:tokens]
+## [JWT][tokens]
 
   Construct Twilio Client Capability Tokens, Access Tokens, and TaskRouter tokens! 
 
