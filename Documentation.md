@@ -17,6 +17,9 @@ The twilio-ruby library is divided into multiple parts:
   Construct Twilio Client Capability Tokens, Access Tokens, and TaskRouter tokens!
 
 ## [Util][util]
+  
+  Configure default account information for the helper library
+  
 
 [rest-api]: http://www.twilio.com/docs/api/rest
 [twiml]: http://www.twilio.com/docs/api/twiml
