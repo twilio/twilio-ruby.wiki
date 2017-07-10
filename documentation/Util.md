@@ -1,5 +1,3 @@
-## [Home](Home) | [Documentation](Documentation)
-
 The Util module provides the ability to set default account information so you don't need to pass them to initializers each time.
 
 ```ruby
