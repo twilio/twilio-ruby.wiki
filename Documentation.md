@@ -6,12 +6,16 @@ The twilio-ruby library is divided into multiple parts:
 
 ## [TwiML](TwiML)
 
-  Construct [TwiML](http://www.twilio.com/docs/api/twiml) responses when Twilio
-  makes a request to your server.
+  Construct [TwiML][twiml] responses when Twilio makes a request to your server.
 
-## [Util](Util)
+## [Security](Request Validator)
 
-  Validate that requests to your Twilio webhooks are actually coming from Twilio
-  and construct Twilio Client Capability Tokens.
+  Validate that requests to your Twilio webhooks are actually coming from Twilio. 
 
-[:rest-api] http://www.twilio.com/docs/api/rest
+## [JWT](Capability Tokens)
+
+  Construct Twilio Client Capability Tokens, Access Tokens, and TaskRouter tokens! 
+
+[rest-api]: http://www.twilio.com/docs/api/rest
+[twiml]: http://www.twilio.com/docs/api/twiml
+[
