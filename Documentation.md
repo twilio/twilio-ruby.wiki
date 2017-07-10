@@ -1,10 +1,10 @@
 The twilio-ruby library is divided into multiple parts:
 
-## [REST](REST)
+## [REST][rest-wiki]
 
   Make phone calls, send text messages, and communicate with any part of the [Twilio REST API][rest-api].
 
-## [TwiML](twiml)
+## [TwiML][twiml-wiki]
 
   Construct [TwiML][twiml] responses when Twilio makes a request to your server.
 
@@ -14,9 +14,14 @@ The twilio-ruby library is divided into multiple parts:
 
 ## [JWT][tokens]
 
-  Construct Twilio Client Capability Tokens, Access Tokens, and TaskRouter tokens! 
+  Construct Twilio Client Capability Tokens, Access Tokens, and TaskRouter tokens!
+
+## [Util][util]
 
 [rest-api]: http://www.twilio.com/docs/api/rest
 [twiml]: http://www.twilio.com/docs/api/twiml
 [request-validator]: https://github.com/twilio/twilio-ruby/wiki/Request-Validator
 [tokens]: https://github.com/twilio/twilio-ruby/wiki/JWT-Tokens
+[rest-wiki]: https://github.com/twilio/twilio-ruby/wiki/REST
+[twiml-wiki]: https://github.com/twilio/twilio-ruby/wiki/TwiML
+[util]: https://github.com/twilio/twilio-ruby/wiki/Util
