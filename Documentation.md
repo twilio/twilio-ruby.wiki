@@ -18,7 +18,7 @@ The twilio-ruby library is divided into multiple parts:
 
 ## [Util][util]
   
-  Configure default account information for the helper library
+  Configure default account information for the helper library.
   
 
 [rest-api]: http://www.twilio.com/docs/api/rest
