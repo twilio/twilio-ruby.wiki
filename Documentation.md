@@ -18,4 +18,3 @@ The twilio-ruby library is divided into multiple parts:
 
 [rest-api]: http://www.twilio.com/docs/api/rest
 [twiml]: http://www.twilio.com/docs/api/twiml
-[
