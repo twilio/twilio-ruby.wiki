@@ -89,4 +89,22 @@ token = Twilio::JWT::ClientCapability.new(@account_sid, @auth_token, ttl: 5)
 [capability-tokens]: http://www.twilio.com/docs/client/capability-tokens
 [client]: http://www.twilio.com/api/client
 
+## Access Tokens
+
+```ruby
+account_sid = 'ACxxxxxxxxxxxx'
+api_key = 'SKxxxxxxxxxxxx'
+api_secret = 'xxxxxxxxxxxxxx'
+outgoing_application_sid = 'APxxxxxxxxxxxxx'
+
+## Create an Access Token
+access_token = Twilio::JWT::AccessToken.new(account_sid, api_key, api_secret, identity: 'user')
+
+## Create a Video Grant and add to the Access Token 
+grant = Twilio::JWT::AccessToken::VoiceGrant.new
+grant.outgoing_application_sid = outgoing_application_sid
+access_token.add_grant(grant)
+
+# Generate the token string
+@token = access_token.to_s 
 
