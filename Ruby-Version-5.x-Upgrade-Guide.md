@@ -88,7 +88,7 @@ Faraday is used by default, so you can also plug in any [Faraday adapter](https:
 
 ## Error handling
 
-There are new classes to rescue errors from. The new library now uses the `Twilio::REST::RestException` class.
+There are new classes to rescue errors from. The new library now uses the `Twilio::REST::RestError` class.
 
 ```ruby
 # Old
@@ -103,7 +103,7 @@ end
 # New
 begin
   call = @client.account.calls('CA123xxx').fetch
-rescue Twilio::REST::RestException => e
+rescue Twilio::REST::RestError => e
   logger.log(e.message)
 end
 
