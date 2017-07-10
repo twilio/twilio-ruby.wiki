@@ -61,7 +61,6 @@ You can generate a Capability Token that supports multiple capabilities, so that
 your Twilio Client device can make and receive calls.
 
 ``` ruby
-# Allow incoming calls, and give the client a name.
 client_name = 'john'
 
 # Allow incoming calls, and give the client a name.
@@ -77,7 +76,7 @@ capability.add_scope(outgoingScope)
 @token = capability.to_s 
 ```
 
-###Change the TTL of the Token
+### Change the TTL of the Token
 By default all tokens generated with the Twilio helper libraries expire after one hour (3600s). But you should configure this expiration to be as short as possible for your application.
 
 ``` ruby
