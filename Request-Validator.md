@@ -1,7 +1,3 @@
-[Home](Home) | [Documentation](Documentation) | [Util](Util) | RequestValidator
-
-----
-
 An important part of any secure Twilio application is correctly performing
 request validation. For a complete description of how request validation works,
 see the [Twilio security documentation][1]. The basic idea is that Twilio builds
@@ -15,7 +11,7 @@ The RequestValidator class simplifies this process:
 
 ``` ruby
 # First, instantiate a RequestValidator object with your account's AuthToken.
-validator = Twilio::Util::RequestValidator.new(@auth_token)
+validator = Twilio::Security::RequestValidator.new(@auth_token)
 
 # Then gather the data required to validate the request. The following works in
 # sinatra, and something similar should work in any rack-based environment.
