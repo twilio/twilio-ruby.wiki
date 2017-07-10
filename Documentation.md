@@ -14,4 +14,4 @@ The twilio-ruby library is divided into multiple parts:
   Validate that requests to your Twilio webhooks are actually coming from Twilio
   and construct Twilio Client Capability Tokens.
 
-[rest-api] http://www.twilio.com/docs/api/rest
+[:rest-api] http://www.twilio.com/docs/api/rest
