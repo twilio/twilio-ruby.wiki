@@ -65,7 +65,7 @@ IncomingPhoneNumber object:
 
 ``` ruby
 @incoming_numbers = @client.api.incoming_phone_numbers
-@number = @incoming_numbers('PNe2d8e63b37f46f2adb16f228afdb9058')
+@number = @incoming_numbers('PNxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
 print @number.voice_url
 ```
 
@@ -74,7 +74,7 @@ For instance, to update the VoiceUrl and SmsUrl properties on an
 IncomingPhoneNumber resource you would do something like the following:
 
 ``` ruby
-@number = @incoming_numbers('PNe2d8e63b37f46f2adb16f228afdb9058')
+@number = @incoming_numbers('PNxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
 @number.update(
   :voice_url => 'http://yourapp.com/new_call_handler',
   :sms_url => 'http://yourapp.com/new_sms_handler'
@@ -86,5 +86,6 @@ carefully since most deletes are unrecoverable. Here's an example of using #dele
 
 ``` ruby
 @caller_ids = @client.api.outgoing_caller_ids
-@caller_ids('PN6f2adb16f228afdb9058e2d8e63b37f4').delete
+d@caller_ids('PNxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').delete
+
 ```
