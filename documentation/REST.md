@@ -85,6 +85,6 @@ The #delete method deletes an instance resource from Twilio. Use this method
 carefully since most deletes are unrecoverable. Here's an example of using #delete to delete one of your account's OutgoingCallerIds:
 
 ``` ruby
-@caller_ids = @client.account.outgoing_caller_ids
+@caller_ids = @client.api.outgoing_caller_ids
 @caller_ids('PN6f2adb16f228afdb9058e2d8e63b37f4').delete
 ```
