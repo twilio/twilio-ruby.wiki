@@ -8,7 +8,7 @@ The twilio-ruby library is divided into multiple parts:
 
   Construct [TwiML][twiml] responses when Twilio makes a request to your server.
 
-## [Security](Request Validator)
+## [Security](RequestValidator)
 
   Validate that requests to your Twilio webhooks are actually coming from Twilio. 
 
