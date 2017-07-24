@@ -1,6 +1,6 @@
-TwiML support is based on the [Builder][builder] library. This document is not
-intended to be a guide to all TwiML Verbs and Nouns and their attributes.
-Consult the official [TwiML documentation][twiml] for the complete reference.
+This document is not intended to be a guide to all TwiML Verbs and Nouns and
+their attributes. Consult the official [TwiML documentation][twiml] for the
+complete reference.
 
 You can construct a TwiML response like this:
 
