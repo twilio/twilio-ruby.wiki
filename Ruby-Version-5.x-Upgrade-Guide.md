@@ -35,7 +35,7 @@ There are now 2 ways to get a list of resources: `list` and `stream`.
 ```
 - `stream` returns an `Enumerable` that can be passed to a block, it efficiently pages the list of resources for you and will pass `limit` amount of instances to the block (or every resource in the entire list, if no `limit` is set).
 ```ruby
-> @client.api.account.messages.stream(limit: 5) {|m| puts m.sid}
+> @client.api.account.messages.stream(limit: 5).each {|m| puts m.sid}
 MS111xxx
 MS222xxx
 MS333xxx
