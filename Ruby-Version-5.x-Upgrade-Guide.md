@@ -72,6 +72,27 @@ feedback = @client.api.account.calls.feedback_summary.create(start_date: Date.ne
 feedback.start_date  #=> #<Date 2016-01-01 ..>
 ```
 
+## TwiML
+
+- `Twilio::TwiML::Response` was split; `Twilio::TwiML::VoiceResponse`, `MessagingResponse` and others.
+- You don't need to title case methods and params any longer
+- dial/message methods don't take a default arg anymore
+
+```ruby
+# Old
+twiml = Twilio::TwiML::Response.new do |r|
+  r.Dial(user.phone_number, callerId: twilio_number)
+end
+```
+
+```ruby
+# New
+twiml = Twilio::TwiML::VoiceResponse.new do |r|
+  r.dial(number: user.phone_number, caller_id: twilio_number)
+end
+```
+
+
 ## Configurable HTTP Client
 You can now plug your own HTTP client into the Twilio::REST client! Just make a wrapper that conforms to the Twilio::HTTP::HttpClient Interface. Then, pass an initialized object into the Twilio::REST::Client:
 
