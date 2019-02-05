@@ -75,8 +75,8 @@ feedback.start_date  #=> #<Date 2016-01-01 ..>
 ## TwiML
 
 - `Twilio::TwiML::Response` was split; `Twilio::TwiML::VoiceResponse`, `MessagingResponse` and others.
-- You don't need to title case methods and params any longer
-- dial/message methods don't take a default arg anymore
+- Method names are now camel_cased (no longer TitleCased)
+- `dial`/`message` methods no longer take a default arg
 
 ```ruby
 # Old
