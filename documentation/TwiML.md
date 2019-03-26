@@ -10,7 +10,7 @@ require 'twilio-ruby'
 response = Twilio::TwiML::VoiceResponse.new do |r|
   r.say(message: 'hello there', voice: 'alice')
   r.dial(caller_id: '+14159992222') do |d|
-    d.client 'jenny'
+    d.client(identity: 'Jenny')
   end
 end
 
