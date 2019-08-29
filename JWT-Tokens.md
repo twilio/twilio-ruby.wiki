@@ -20,8 +20,8 @@ capability = Twilio::JWT::ClientCapability.new account_sid, auth_token
 
 ``` ruby
 # Allow incoming calls, and give the client a name.
-incomingScope = Twilio::JWT::ClientCapability::IncomingClientScope.new 'john'
-capability.add_scope(incomingScope)
+incoming_scope = Twilio::JWT::ClientCapability::IncomingClientScope.new 'john'
+capability.add_scope(incoming_scope)
 
 # Generate the token string
 @token = capability.to_s
@@ -31,8 +31,8 @@ capability.add_scope(incomingScope)
 
 ``` ruby
 # Allow outgoing calls to an application.
-outgoingScope = Twilio::JWT::ClientCapability::OutgoingClientScope.new 'AP11111111111111111111111111111111', 'john'
-capability.add_scope(outgoingScope)
+outgoing_scope = Twilio::JWT::ClientCapability::OutgoingClientScope.new 'AP11111111111111111111111111111111', 'john'
+capability.add_scope(outgoing_scope)
 
 # Generate the token string
 @token = capability.to_s
