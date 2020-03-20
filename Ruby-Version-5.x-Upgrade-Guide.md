@@ -17,7 +17,7 @@ call = @client.api.account.calls('CA123xxx').fetch
 
 The new library makes Twilio API subdomains (Lookups, Conversations, Monitor, etc.) first-class citizens. You can now also pin your interactions to the Twilio API to specific versions of that API (so here, `.v2010.` ensures we always talk to the 2010-04-01 version of the API). This allows you to migrate portions of your code to future versions independently without having to do a full upgrade when you update the library.
 
-You'll also notice you have to call `fetch` at the end to get the actual instance of a `Call`. This is because `.calls('CAxxx')` returns a "Context", which we can then `fetch` to retrieve an "Instance", with all of it's properties attached. This allows for better network efficiency and makes it more clear when the library is actually performing HTTP interactions.
+You'll also notice you have to call `fetch` at the end to get the actual instance of a `Call`. This is because `.calls('CAxxx')` returns a "Context", which we can then `fetch` to retrieve an "Instance", with all of its properties attached. This allows for better network efficiency and makes it more clear when the library is actually performing HTTP interactions.
 
 ```ruby
 > workspace = @client.taskrouter.workspaces('WSxxx')
@@ -75,7 +75,7 @@ feedback.start_date  #=> #<Date 2016-01-01 ..>
 ## TwiML
 
 - `Twilio::TwiML::Response` was split; `Twilio::TwiML::VoiceResponse`, `MessagingResponse` and others.
-- Method names are now camel_cased (no longer TitleCased)
+- Method names are now snake_cased (no longer TitleCased)
 - `dial`/`message` methods no longer take a default arg
 
 ```ruby
