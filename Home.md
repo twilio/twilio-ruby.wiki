@@ -13,5 +13,3 @@ If you're experiencing difficulty or have questions please open a ticket in the 
 [api-documentation]: https://twilio.github.io/twilio-ruby/index.html
 [update]: https://github.com/twilio/twilio-ruby/wiki/Ruby-Version-5.x-Upgrade-Guide
 [github-issues]: https://github.com/twilio/twilio-ruby/issues
-
-# WIKKI TAKEOVER POC BY MOHAMMAD OWAIS
